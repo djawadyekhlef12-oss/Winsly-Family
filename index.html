@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عائلة وينسلي | Winsly Family</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    /* واجهة البداية */
+    #welcome {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, #200000 0%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 999;
+      transition: opacity 1s;
+    }
+    #welcome h1 {
+      color: #ff0000;
+      font-size: 2.2rem;
+      text-shadow: 0 0 25px #ff0000;
+    }
+    .welcome-btn {
+      background: #d40000;
+      border: none;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 10px;
+      margin: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 20px #d40000;
+      transition: 0.3s;
+    }
+    .welcome-btn:hover {
+      background: #ff2020;
+      box-shadow: 0 0 30px #ff0000;
+    }
+
+    header {
+      background: #111;
+      border-bottom: 2px solid #d40000;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 25px #d40000;
+    }
+    header h1 {
+      color: #d40000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #d40000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .glow-box {
+      border: 2px solid #d40000;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 800px;
+      background: rgba(20, 0, 0, 0.7);
+      box-shadow: 0 0 25px #d40000;
+    }
+    button, .discord-btn {
+      background: #d40000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px #d40000;
+      transition: 0.3s;
+    }
+    button:hover, .discord-btn:hover {
+      background: #ff2222;
+      box-shadow: 0 0 25px #ff0000;
+    }
+    .rank {
+      background: rgba(255, 0, 0, 0.1);
+      border: 1px solid #d40000;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px;
+      box-shadow: 0 0 15px #d40000;
+      display: inline-block;
+      min-width: 120px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111;
+      border-top: 2px solid #d40000;
+      box-shadow: 0 0 25px #d40000;
+    }
+    .comment-box {
+      margin-top: 10px;
+      border-top: 1px solid #d40000;
+      padding-top: 8px;
+    }
+    .comment-input {
+      width: 90%;
+      padding: 5px;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+    .comment {
+      margin-top: 5px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- واجهة البداية -->
+  <div id="welcome">
+    <h1>مرحبًا بك في عائلة وينسلي 🔥</h1>
+    <p>اختر الفئة التي ترغب بالدخول إليها</p>
+    <button class="welcome-btn" onclick="enterSite('#auction')">المزاد</button>
+    <button class="welcome-btn" onclick="enterSite('#rules')">القوانين</button>
+    <button class="welcome-btn" onclick="enterSite('#donations')">التبرعات</button>
+    <button class="welcome-btn" onclick="enterSite('#discord')">الديسكورد</button>
+  </div>
+
+  <header>
+    <h1>Winsly Family</h1>
+    <nav>
+      <a href="#auction">المزاد</a>
+      <a href="#rules">القوانين</a>
+      <a href="#donations">التبرعات</a>
+      <a href="#discord">الديسكورد</a>
+    </nav>
+  </header>
+
+  <!-- المزاد -->
+  <section id="auction">
+    <h2>📦 قسم المزاد</h2>
+    <div class="glow-box">
+      <p>يمكنك هنا عرض سيارتك أو بيتك، وسيتمكن الآخرون من التفاوض والتعليق 👇</p>
+      <textarea id="auctionInput" rows="3" style="width:90%;border-radius:8px;padding:10px;"></textarea><br><br>
+      <button onclick="addAuction()">أضف عرضك</button>
+      <div id="auctionList" style="margin-top:20px;text-align:right;"></div>
+    </div>
+  </section>
+
+  <!-- القوانين -->
+  <section id="rules">
+    <h2>📜 قوانين العائلة</h2>
+    <div class="glow-box">
+      <p>احترام الجميع داخل وخارج العائلة.</p>
+      <p>الالتزام بالأوامر الصادرة من القادة.</p>
+      <p>عدم التسبب بالمشاكل داخل السيرفر.</p>
+      <p>مساعدة الأعضاء الجدد دائمًا.</p>
+      <p>يمنع بيع أو نقل ممتلكات العائلة دون إذن الأونر.</p>
+    </div>
+  </section>
+
+  <!-- التبرعات -->
+  <section id="donations">
+    <h2>💰 قسم التبرعات</h2>
+    <div class="glow-box">
+      <p>يمكنك هنا عرض أي تبرع (مال، سيارة، سلاح، ...).</p>
+      <textarea id="donateInput" rows="3" style="width:90%;border-radius:8px;padding:10px;"></textarea><br><br>
+      <button onclick="addDonation()">أضف تبرعك</button>
+      <div id="donationList" style="margin-top:20px;text-align:right;"></div>
+    </div>
+  </section>
+
+  <!-- الديسكورد -->
+  <section id="discord">
+    <h2>🎮 انضم إلى ديسكورد العائلة</h2>
+    <div class="glow-box">
+      <p>للتواصل والمناقشات والمهمات، انضم الآن إلى سيرفرنا الرسمي!</p>
+      <a href="https://discord.gg/msmdDHCFjx" target="_blank" class="discord-btn">ادخل إلى الديسكورد</a>
+    </div>
+  </section>
+
+  <!-- الرتب -->
+  <section id="ranks">
+    <h2>🏅 رتب العائلة</h2>
+    <div class="glow-box">
+      <div class="rank"><b>Owner</b> 👑<br>يملك كل الصلاحيات</div>
+      <div class="rank"><b>Co-Owner</b> ⚔️<br>يساعد الأونر في الإدارة</div>
+      <div class="rank"><b>Captain</b> 🎯<br>مسؤول عن القيادة داخل العائلة</div>
+      <div class="rank"><b>Members</b> 👥<br>الرتبة الأساسية للأعضاء</div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Winsly Family | تصميم من طرف Djawad ❤️
+  </footer>
+
+  <script>
+    // واجهة البداية
+    function enterSite(target) {
+      document.getElementById('welcome').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('welcome').style.display = 'none';
+        location.hash = target;
+      }, 1000);
+    }
+
+    window.onload = function() {
+      loadAuctions();
+      loadDonations();
+    };
+
+    // --- المزاد ---
+    function addAuction() {
+      const input = document.getElementById('auctionInput');
+      if (input.value.trim() !== '') {
+        const item = {
+          id: Date.now(),
+          text: input.value,
+          time: new Date().toLocaleString(),
+          comments: []
+        };
+        const auctions = JSON.parse(localStorage.getItem('auctions')) || [];
+        auctions.push(item);
+        localStorage.setItem('auctions', JSON.stringify(auctions));
+        displayAuction(item);
+        input.value = '';
+      }
+    }
+
+    function loadAuctions() {
+      const auctions = JSON.parse(localStorage.getItem('auctions')) || [];
+      auctions.forEach(displayAuction);
+    }
+
+    function displayAuction(item) {
+      const list = document.getElementById('auctionList');
+      const div = document.createElement('div');
+      div.classList.add('auction-item');
+      div.innerHTML = `
+        🚗 <b>${item.text}</b> <br><small>📅 ${item.time}</small>
+        <div class="comment-box" id="comments-${item.id}">
+          <div id="commentList-${item.id}"></div>
+          <input type="text" class="comment-input" id="commentInput-${item.id}" placeholder="أضف تعليقًا">
+          <button onclick="addComment(${item.id})">تعليق</button>
+        </div>
+      `;
+      list.appendChild(div);
+      // عرض التعليقات القديمة
+      if (item.comments && item.comments.length > 0) {
+        item.comments.forEach(c => displayComment(item.id, c));
+      }
+    }
+
+    function addComment(auctionId) {
+      const input = document.getElementById(`commentInput-${auctionId}`);
+      if (input.value.trim() !== '') {
+        const auctions = JSON.parse(localStorage.getItem('auctions')) || [];
+        const auction = auctions.find(a => a.id === auctionId);
+        const comment = { text: input.value, time: new Date().toLocaleString() };
+        auction.comments.push(comment);
+        localStorage.setItem('auctions', JSON.stringify(auctions));
+        displayComment(auctionId, comment);
+        input.value = '';
+      }
+    }
+
+    function displayComment(auctionId, comment) {
+      const list = document.getElementById(`commentList-${auctionId}`);
+      const div = document.createElement('div');
+      div.classList.add('comment');
+      div.innerHTML = `💬 ${comment.text} <small>(${comment.time})</small>`;
+      list.appendChild(div);
+    }
+
+    // --- التبرعات ---
+    function addDonation() {
+      const input = document.getElementById('donateInput');
+      if (input.value.trim() !== '') {
+        const item = { text: input.value, time: new Date().toLocaleString() };
+        const donations = JSON.parse(localStorage.getItem('donations')) || [];
+        donations.push(item);
+        localStorage.setItem('donations', JSON.stringify(donations));
+        displayDonation(item);
+        input.value = '';
+      }
+    }
+
+    function loadDonations() {
+      const donations = JSON.parse(localStorage.getItem('donations')) || [];
+      donations.forEach(displayDonation);
+    }
+
+    function displayDonation(item) {
+      const list = document.getElementById('donationList');
+      const div = document.createElement('div');
+      div.innerHTML = `🎁 <b>${item.text}</b> <br><small>📅 ${item.time}</small>`;
+      div.style.marginTop = '10px';
+      list.appendChild(div);
+    }
+  </script>
+
+</body>
+</html>
